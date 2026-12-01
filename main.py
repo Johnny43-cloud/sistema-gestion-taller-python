@@ -1,0 +1,96 @@
+import json
+
+ARCHIVO = "/tmp/ordenes_taller.json"
+
+def cargar_ordenes():
+    try:
+        with open(ARCHIVO,"r",encoding="utf-8") as f:
+            datos = json.load(f)
+            return datos if isinstance(datos,list) else []
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+def guardar_ordenes(ordenes):
+    with open(ARCHIVO,"w",encoding="utf-8") as f:
+        json.dump(ordenes, f, indent=4, ensure_ascii=False)
+
+def pedir_texto(mensaje):
+    while True:
+        texto = input(mensaje).strip()
+        if texto == "":
+            print("El campo no puede estar vacío")
+        else:
+            return texto
+
+def pedir_float_positivo(mensaje):
+    while True:
+        try:
+            valor = float(input(mensaje))
+            if valor > 0:
+                return valor 
+            else:
+                print("El monto debe ser mayor a 0")
+        except ValueError:
+            print("⚠️Error⚠️: Ingrese una cantidad válida")
+
+def pedir_float_no_negativo(mensaje):
+    while True:
+        try:
+            valor = float(input(mensaje))
+            if valor >=0:
+                return valor 
+            else:
+                print("El monto no puede ser negativo (0 o más")
+        except ValueError:
+            print("⚠️Error⚠️: Ingrese un número válido")
+
+def pedir_tipo_servicio():
+    while True:
+        print("\n1. PC")
+        print("2. Vehículo")
+        opcion = input("Elige una opcion (1-2):\n").strip()
+        if opcion == "1":
+            return "PC"
+        elif opcion == "2":
+            return "Vehículo"
+        else:
+            print("⚠️ Opción inválida. Elige 1 para pc y 2 para vehiculo ")
+
+ordenes = cargar_ordenes()
+
+while True:
+    print("\n1. Registrar nueva orden")
+    print("2. Listar órdenes")
+    print("3. Salir")
+    opcion = input("Elige una opcion (1-3):\n").strip()
+
+    if opcion == "1":
+        cliente = pedir_texto("Ingrese el nombre del cliente:\n")
+        tipo = pedir_tipo_servicio()
+        equipo = pedir_texto("Ingrese el equipo o vehículo (ej: Laptop ASUS / Chevrolet sail):\n")
+        diagnostico = pedir_texto("Ingrese el diagnostico o falla reportada:\n")
+        costo_repuestos = pedir_float_no_negativo("Ingrese el costo de respuesto ($):\n")
+        costo_mano_obra = pedir_float_positivo("Ingrese el costo de mano de obra ($):\n")
+        item = {"cliente":cliente, "tipo":tipo, "equipo":equipo, "diagnostico": diagnostico, "costo_repuestos": costo_repuestos, "costo_mano_obra":costo_mano_obra, "estado":"pendiente"}
+        ordenes.append(item)
+        guardar_ordenes(ordenes)
+        print("Las ordenes se han guardado exitosamente en el sistema")
+
+    elif opcion == "2":
+        print("Proximamente....")
+    elif opcion == "3":
+        break
+    else:
+        print("Opción inválida. Elige eentre 1 y 3.")
+                              
+
+
+
+
+
+
+
+
+
+
+  
