@@ -81,7 +81,7 @@ while True:
     elif opcion == "3":
         break
     else:
-        print("Opción inválida. Elige eentre 1 y 3.")
+        print("Opción inválida. Elige entre 1 y 3.")
                               
 
 
