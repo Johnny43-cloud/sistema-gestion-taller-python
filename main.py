@@ -77,11 +77,18 @@ while True:
         print("Las ordenes se han guardado exitosamente en el sistema")
 
     elif opcion == "2":
-        print("Proximamente....")
+        if len(ordenes) == 0:
+            print("No hay ordenes de trabajo registradas")
+        else:
+            for i, orden in enumerate(ordenes, start=1):
+                total = orden["costo_repuestos"] + orden["costo_mano_obra"]
+                print(f"{i}. {orden['estado']}{orden['cliente']} |{orden['tipo']} |{orden['equipo']} | {orden['diagnostico']}| ${orden['costo_repuestos']:.2f} | ${orden['costo_mano_obra']:.2f}")
+                print(f"Total: ${total:.2f}")
     elif opcion == "3":
-        break
+        print("próximamente....")
     else:
         print("Opción inválida. Elige entre 1 y 3.")
+    
                               
 
 
