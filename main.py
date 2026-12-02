@@ -67,7 +67,7 @@ while True:
     if opcion == "1":
         cliente = pedir_texto("Ingrese el nombre del cliente:\n")
         tipo = pedir_tipo_servicio()
-        equipo = pedir_texto("Ingrese el equipo o vehículo (ej: Laptop ASUS / Chevrolet sail):\n")
+        equipo = pedir_texto("Ingrese el equipo o vehículo (ej: Laptop ASUS / Chevrolet salir):\n")
         diagnostico = pedir_texto("Ingrese el diagnostico o falla reportada:\n")
         costo_repuestos = pedir_float_no_negativo("Ingrese el costo de respuesto ($):\n")
         costo_mano_obra = pedir_float_positivo("Ingrese el costo de mano de obra ($):\n")
