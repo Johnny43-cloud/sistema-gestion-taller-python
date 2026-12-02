@@ -82,7 +82,7 @@ while True:
         else:
             for i, orden in enumerate(ordenes, start=1):
                 total = orden["costo_repuestos"] + orden["costo_mano_obra"]
-                print(f"{i}. {orden['estado']}{orden['cliente']} |{orden['tipo']} |{orden['equipo']} | {orden['diagnostico']}| ${orden['costo_repuestos']:.2f} | ${orden['costo_mano_obra']:.2f}")
+                print(f"{i}. {orden['estado']} |{orden['cliente']} |{orden['tipo']} |{orden['equipo']} |{orden['diagnostico']} |${orden['costo_repuestos']:.2f} |${orden['costo_mano_obra']:.2f}")
                 print(f"Total: ${total:.2f}")
     elif opcion == "3":
         print("próximamente....")
