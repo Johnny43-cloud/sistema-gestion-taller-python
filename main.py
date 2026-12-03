@@ -1,6 +1,6 @@
 import json
 
-ARCHIVO = "/tmp/ordenes_taller.json"
+ARCHIVO = "ordenes_taller.json"
 
 def cargar_ordenes():
     try:
@@ -61,8 +61,9 @@ ordenes = cargar_ordenes()
 while True:
     print("\n1. Registrar nueva orden")
     print("2. Listar órdenes")
-    print("3. Salir")
-    opcion = input("Elige una opcion (1-3):\n").strip()
+    print("3. Actualizar estado de orden")
+    print("4. Salir")
+    opcion = input("Elige una opcion (1-4):\n").strip()
 
     if opcion == "1":
         cliente = pedir_texto("Ingrese el nombre del cliente:\n")
@@ -82,12 +83,43 @@ while True:
         else:
             for i, orden in enumerate(ordenes, start=1):
                 total = orden["costo_repuestos"] + orden["costo_mano_obra"]
-                print(f"{i}. {orden['estado']} |{orden['cliente']} |{orden['tipo']} |{orden['equipo']} |{orden['diagnostico']} |${orden['costo_repuestos']:.2f} |${orden['costo_mano_obra']:.2f}")
+                print(f"{i}. {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuesto: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
                 print(f"Total: ${total:.2f}")
     elif opcion == "3":
-        print("próximamente....")
+        if len(ordenes) == 0:
+            print("No hay ordenes de trabajo registradas")
+        else:
+            for i, orden in enumerate(ordenes, start=1):
+                print(f"{i}. {orden['estado']} |{orden['cliente']} |{orden['tipo']} |{orden['equipo']} |{orden['diagnostico']} |${orden['costo_repuestos']:.2f} |${orden['costo_mano_obra']:.2f}") 
+            try:
+                num = int(input("Ingrese el número de la orden a elegir:\n"))
+                if 1 <= num <= len(ordenes):
+                    print("Opcion 1:pendiente | opcion 2:en proceso | opcion 3:entregado")
+                    nuevo = input("Elige una opcion (1-3):\n").strip()
+                    if nuevo == "1":
+                        ordenes[num - 1]["estado"] = "pendiente"
+                        guardar_ordenes(ordenes)
+                        print("Se ah guardado el cambio")
+                    elif nuevo == "2":
+                        ordenes[num - 1]["estado"] = "en proceso"
+                        guardar_ordenes(ordenes)
+                        print("Se ah guardado el cambio")
+                    elif nuevo == "3":
+                        ordenes[num - 1]["estado"] = "entregado"
+                        guardar_ordenes(ordenes)
+                        print("Se ah guardado el cambio")
+                    else:
+                        print("Opcion de estado inválida")
+
+                else:
+                    print("Numero de orden fuera de rango")
+            except ValueError:
+                print("⚠️Error⚠️: Debes ingresar un número entero válido")
+
+    elif opcion == "4":
+        break
     else:
-        print("Opción inválida. Elige entre 1 y 3.")
+        print("Opción inválida. Elige entre 1 y 4.")
     
                               
 
