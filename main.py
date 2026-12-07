@@ -62,7 +62,8 @@ while True:
     print("\n1. Registrar nueva orden")
     print("2. Listar órdenes")
     print("3. Actualizar estado de orden")
-    print("4. Salir")
+    print("4. Editar costos de orden abierta")
+    print("5. Salir")
     opcion = input("Elige una opcion (1-4):\n").strip()
 
     if opcion == "1":
@@ -117,9 +118,49 @@ while True:
                 print("⚠️Error⚠️: Debes ingresar un número entero válido")
 
     elif opcion == "4":
+        if len(ordenes) == 0:
+            print("No hay ordenes de trabajo registradas")
+        else:
+            for i, orden in enumerate(ordenes, start=1):
+                print(f"{i}. {orden['estado']} |{orden['cliente']} |{orden['tipo']} |{orden['equipo']} |{orden['diagnostico']} |${orden['costo_repuestos']:.2f} |${orden['costo_mano_obra']:.2f}") 
+            try:
+                num = int(input("Ingrese el número de la orden a elegir:\n"))
+                if 1 <= num <= len(ordenes):
+                    orden = ordenes[num - 1]
+                    if orden["estado"] == "entregado": 
+                        print("Esta orden ya fue entregada y cerrada: no se pueden editar sus costos")
+                    else:
+                        print("1. Editar costo de respuestos")
+                        print("2. Editar costo de mano de obra")
+                        print("3. Editar ambos")
+                        sub_opcion = input("Elige una opcion (1-3):\n").strip()
+                        if sub_opcion == "1":
+                            nuevo_respuesto = pedir_float_no_negativo("Nuevo costo de respuesto ($0 si no aplica):\n")
+                            orden["costo_respuestos"] = nuevo_respuesto
+                            guardar_ordenes(ordenes)
+                            print("Costo de respuestos actualizado correctamente")
+                        elif sub_opcion == "2":
+                            costo_mano_obra = pedir_float_positivo("Nuevo costo de mano de obra:\n")
+                            orden["costo_mano_obra"] = costo_mano_obra
+                            guardar_ordenes(ordenes)
+                            print("Costo de mano de obra actualizado correctamente")
+                        elif sub_opcion == "3":
+                            nuevo_respuesto = pedir_float_no_negativo("Nuevo costo de respuesto ($0 si no aplica):\n")
+                            costo_mano_obra = pedir_float_positivo("Nuevo costo de mano de obra:\n")
+                            orden["costo_respuestos"] = nuevo_respuesto
+                            orden["costo_mano_obra"] = costo_mano_obra
+                            guardar_ordenes(ordenes)
+                            print("Costos actualizados correctamente")            
+                        else:
+                            print("Opcion inválida. No se registraron cambios")
+                else:
+                    print("Numero fuera de rango")
+            except ValueError:
+                print("Error: Entrada inválida. Debes ingresar un número")
+    elif opcion == "5":
         break
     else:
-        print("Opción inválida. Elige entre 1 y 4.")
+        print("Opción inválida. Elige entre 1 y 5.")
     
                               
 
