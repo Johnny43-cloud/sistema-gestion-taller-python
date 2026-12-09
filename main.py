@@ -1,6 +1,6 @@
 import json
 
-ARCHIVO = "ordenes_taller.json"
+ARCHIVO = "/tmp/ordenes_taller.json"
 
 def cargar_ordenes():
     try:
@@ -64,8 +64,9 @@ while True:
     print("3. Actualizar estado de orden")
     print("4. Editar costos de orden abierta")
     print("5. Buscar orden por cliente")
-    print("6. Salir")
-    opcion = input("Elige una opcion (1-6):\n").strip()
+    print("6. Reportes del taller")
+    print("7. Salir")
+    opcion = input("Elige una opcion (1-7):\n").strip()
 
     if opcion == "1":
         cliente = pedir_texto("Ingrese el nombre del cliente:\n")
@@ -173,9 +174,40 @@ while True:
                 if not encontrado:
                     print("No se encontraron ordenes con ese nombre")
     elif opcion == "6":
+        if len(ordenes) == 0:
+            print("No hay ordenes registradas")
+        else:
+            pendientes = 0
+            en_proceso = 0
+            entregado = 0
+            #======================>
+            cobrado = 0.0
+            cobro_pendiente = 0.0
+            total_general = 0.0
+            for orden in ordenes:
+                sub_total = (orden["costo_repuestos"] + orden["costo_mano_obra"])
+                total_general += sub_total
+                if orden["estado"] == "pendiente":
+                    pendientes += 1
+                    cobro_pendiente += sub_total
+                elif orden["estado"] == "en proceso":
+                    en_proceso += 1
+                    cobro_pendiente += sub_total
+                elif orden["estado"] == "entregado":
+                    entregado += 1
+                    cobrado += sub_total
+            print(f"Ordenes pendientes: {pendientes}")
+            print(f"Ordenes en proceso: {en_proceso}")
+            print(f"Ordenes entregado: {entregado}")
+            print("========================>")
+            print(f"Dinero cobrado: ${cobrado:.2f}")
+            print(f"Dinero cobro pendiente: ${cobro_pendiente:.2f}")
+            print(f"Dinero total general: ${total_general:.2f}")
+                
+    elif opcion == "7":      
         break
     else:
-        print("Opción inválida. Elige entre 1 y 6.")
+        print("Opción inválida. Elige entre 1 y 7.")
     
                               
 
