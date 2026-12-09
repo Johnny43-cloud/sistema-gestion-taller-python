@@ -1,6 +1,6 @@
 import json
 
-ARCHIVO = "ordenes_taller.json"
+ARCHIVO = "/tmp/ordenes_taller.json"
 
 def cargar_ordenes():
     try:
@@ -63,8 +63,9 @@ while True:
     print("2. Listar órdenes")
     print("3. Actualizar estado de orden")
     print("4. Editar costos de orden abierta")
-    print("5. Salir")
-    opcion = input("Elige una opcion (1-4):\n").strip()
+    print("5. Buscar orden por cliente")
+    print("6. Salir")
+    opcion = input("Elige una opcion (1-6):\n").strip()
 
     if opcion == "1":
         cliente = pedir_texto("Ingrese el nombre del cliente:\n")
@@ -135,19 +136,19 @@ while True:
                         print("3. Editar ambos")
                         sub_opcion = input("Elige una opcion (1-3):\n").strip()
                         if sub_opcion == "1":
-                            nuevo_respuesto = pedir_float_no_negativo("Nuevo costo de respuesto ($0 si no aplica):\n")
-                            orden["costo_respuestos"] = nuevo_respuesto
+                            nuevo_repuesto = pedir_float_no_negativo("Nuevo costo de repuesto ($0 si no aplica):\n")
+                            orden["costo_repuestos"] = nuevo_repuesto
                             guardar_ordenes(ordenes)
-                            print("Costo de respuestos actualizado correctamente")
+                            print("Costo de repuestos actualizado correctamente")
                         elif sub_opcion == "2":
                             costo_mano_obra = pedir_float_positivo("Nuevo costo de mano de obra:\n")
                             orden["costo_mano_obra"] = costo_mano_obra
                             guardar_ordenes(ordenes)
                             print("Costo de mano de obra actualizado correctamente")
                         elif sub_opcion == "3":
-                            nuevo_respuesto = pedir_float_no_negativo("Nuevo costo de respuesto ($0 si no aplica):\n")
+                            nuevo_repuesto = pedir_float_no_negativo("Nuevo costo de repuesto ($0 si no aplica):\n")
                             costo_mano_obra = pedir_float_positivo("Nuevo costo de mano de obra:\n")
-                            orden["costo_respuestos"] = nuevo_respuesto
+                            orden["costo_repuestos"] = nuevo_repuesto
                             orden["costo_mano_obra"] = costo_mano_obra
                             guardar_ordenes(ordenes)
                             print("Costos actualizados correctamente")            
@@ -158,9 +159,23 @@ while True:
             except ValueError:
                 print("Error: Entrada inválida. Debes ingresar un número")
     elif opcion == "5":
+        if len(ordenes) == 0:
+            print("No hay ordenes de trabajos registradas")
+        else:
+            busqueda = input("Ingresa el nombre del cliente a buscar:\n").strip().lower()
+            encontrado = False
+            for i, orden in enumerate(ordenes, start=1):
+                if busqueda in orden["cliente"].lower():
+                    total = orden["costo_repuestos"] + orden["costo_mano_obra"]
+                    print(f"{i}. {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuesto: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
+                    print(f"Total: ${total:.2f}")
+                    encontrado = True
+                if not encontrado:
+                    print("No se encontraron ordenes con ese nombre")
+    elif opcion == "6":
         break
     else:
-        print("Opción inválida. Elige entre 1 y 5.")
+        print("Opción inválida. Elige entre 1 y 6.")
     
                               
 
