@@ -112,7 +112,7 @@ while True:
                     if nuevo == "1":
                         ordenes[num - 1]["estado"] = "pendiente"
                         guardar_ordenes(ordenes)
-                        print("Se ah guardado el cambio")
+                        print("Se ha guardado el cambio")
                     elif nuevo == "2":
                         ordenes[num - 1]["estado"] = "en proceso"
                         guardar_ordenes(ordenes)
