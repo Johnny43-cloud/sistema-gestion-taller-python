@@ -56,6 +56,7 @@ def pedir_tipo_servicio():
             return "Vehículo"
         else:
             print("⚠️ Opción inválida. Elige 1 para PC y 2 para Vehículo ")
+            
 def quitar_tildes(texto):
     texto_nfd = unicodedata.normalize("NFD", texto)
     resultado = ""
@@ -82,7 +83,7 @@ while True:
         tipo = pedir_tipo_servicio()
         equipo = pedir_texto("Ingrese el equipo o vehículo (ej: Laptop ASUS / Chevrolet salir):\n")
         diagnostico = pedir_texto("Ingrese el diagnostico o falla reportada:\n")
-        costo_repuesto = pedir_float_no_negativo("Ingrese el costo de respuesto ($):\n")
+        costo_repuestos = pedir_float_no_negativo("Ingrese el costo de respuestos ($):\n")
         costo_mano_obra = pedir_float_positivo("Ingrese el costo de mano de obra ($):\n")
         item = {"cliente":cliente, "tipo":tipo, "equipo":equipo, "diagnostico": diagnostico, "costo_repuestos": costo_repuestos, "costo_mano_obra":costo_mano_obra, "estado":"pendiente"}
         ordenes.append(item)
@@ -95,7 +96,7 @@ while True:
         else:
             for i, orden in enumerate(ordenes, start=1):
                 total = orden["costo_repuestos"] + orden["costo_mano_obra"]
-                print(f"{i}. {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuesto: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
+                print(f"{i}. {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuestos: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
                 print(f"Total: ${total:.2f}")
     elif opcion == "3":
         if len(ordenes) == 0:
@@ -172,7 +173,7 @@ while True:
         if len(ordenes) == 0:
             print("No hay ordenes de trabajos registradas")
         else:
-            busqueda = quitar_tildes(pedir_texto("Ingresa el nombre del cliente a buscar:\n")
+            busqueda = quitar_tildes(pedir_texto("Ingresa el nombre del cliente a buscar:\n"))
             encontrado = False
             for i, orden in enumerate(ordenes, start=1):
                 if busqueda in quitar_tildes(orden["cliente"]):
