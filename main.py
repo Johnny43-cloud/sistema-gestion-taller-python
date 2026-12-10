@@ -83,7 +83,7 @@ while True:
         tipo = pedir_tipo_servicio()
         equipo = pedir_texto("Ingrese el equipo o vehículo (ej: Laptop ASUS / Chevrolet salir):\n")
         diagnostico = pedir_texto("Ingrese el diagnostico o falla reportada:\n")
-        costo_repuestos = pedir_float_no_negativo("Ingrese el costo de respuestos ($):\n")
+        costo_repuestos = pedir_float_no_negativo("Ingrese el costo de repuestos ($):\n")
         costo_mano_obra = pedir_float_positivo("Ingrese el costo de mano de obra ($):\n")
         item = {"cliente":cliente, "tipo":tipo, "equipo":equipo, "diagnostico": diagnostico, "costo_repuestos": costo_repuestos, "costo_mano_obra":costo_mano_obra, "estado":"pendiente"}
         ordenes.append(item)
@@ -142,7 +142,7 @@ while True:
                     if orden["estado"] == "entregado": 
                         print("Esta orden ya fue entregada y cerrada: no se pueden editar sus costos")
                     else:
-                        print("1. Editar costo de respuesto")
+                        print("1. Editar costo de repuesto")
                         print("2. Editar costo de mano de obra")
                         print("3. Editar ambos")
                         sub_opcion = input("Elige una opcion (1-3):\n").strip()
@@ -219,7 +219,7 @@ while True:
             print("No hay ordenes de trabajo registradas")
         else:
             for i, orden in enumerate(ordenes, start=1):
-                print(f"{i}. Cliente: {orden['cliente']} | Equipo: {orden['tipo']} | Estado: {orden['estado']}")
+                print(f"{i}. Cliente: {orden['cliente']} | Equipo: {orden['equipo']} | Estado: {orden['estado']}")
             try:
                 num = int(input("Elija el numero a eliminar:\n"))
                 if 1 <= num <= len(ordenes):
