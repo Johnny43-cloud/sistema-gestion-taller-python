@@ -1,4 +1,5 @@
 import json
+import unicodedata
 
 ARCHIVO = "ordenes_taller.json"
 
@@ -40,7 +41,7 @@ def pedir_float_no_negativo(mensaje):
             if valor >=0:
                 return valor 
             else:
-                print("El monto no puede ser negativo (0 o más")
+                print("El monto no puede ser negativo (0 o más)")
         except ValueError:
             print("⚠️Error⚠️: Ingrese un número válido")
 
@@ -54,8 +55,15 @@ def pedir_tipo_servicio():
         elif opcion == "2":
             return "Vehículo"
         else:
-            print("⚠️ Opción inválida. Elige 1 para pc y 2 para vehiculo ")
-
+            print("⚠️ Opción inválida. Elige 1 para PC y 2 para Vehículo ")
+def quitar_tildes(texto):
+    texto_nfd = unicodedata.normalize("NFD", texto)
+    resultado = ""
+    for caracter in texto_nfd:
+        if unicodedata.category(caracter) != "Mn":
+            resultado += caracter
+    return resultado.lower()      
+          
 ordenes = cargar_ordenes()
 
 while True:
@@ -74,7 +82,7 @@ while True:
         tipo = pedir_tipo_servicio()
         equipo = pedir_texto("Ingrese el equipo o vehículo (ej: Laptop ASUS / Chevrolet salir):\n")
         diagnostico = pedir_texto("Ingrese el diagnostico o falla reportada:\n")
-        costo_repuestos = pedir_float_no_negativo("Ingrese el costo de respuesto ($):\n")
+        costo_repuesto = pedir_float_no_negativo("Ingrese el costo de respuesto ($):\n")
         costo_mano_obra = pedir_float_positivo("Ingrese el costo de mano de obra ($):\n")
         item = {"cliente":cliente, "tipo":tipo, "equipo":equipo, "diagnostico": diagnostico, "costo_repuestos": costo_repuestos, "costo_mano_obra":costo_mano_obra, "estado":"pendiente"}
         ordenes.append(item)
@@ -107,11 +115,11 @@ while True:
                     elif nuevo == "2":
                         ordenes[num - 1]["estado"] = "en proceso"
                         guardar_ordenes(ordenes)
-                        print("Se ah guardado el cambio")
+                        print("Se ha guardado el cambio")
                     elif nuevo == "3":
                         ordenes[num - 1]["estado"] = "entregado"
                         guardar_ordenes(ordenes)
-                        print("Se ah guardado el cambio")
+                        print("Se ha guardado el cambio")
                     else:
                         print("Opcion de estado inválida")
 
@@ -133,7 +141,7 @@ while True:
                     if orden["estado"] == "entregado": 
                         print("Esta orden ya fue entregada y cerrada: no se pueden editar sus costos")
                     else:
-                        print("1. Editar costo de respuestos")
+                        print("1. Editar costo de respuesto")
                         print("2. Editar costo de mano de obra")
                         print("3. Editar ambos")
                         sub_opcion = input("Elige una opcion (1-3):\n").strip()
@@ -164,16 +172,16 @@ while True:
         if len(ordenes) == 0:
             print("No hay ordenes de trabajos registradas")
         else:
-            busqueda = input("Ingresa el nombre del cliente a buscar:\n").strip().lower()
+            busqueda = quitar_tildes(pedir_texto("Ingresa el nombre del cliente a buscar:\n")
             encontrado = False
             for i, orden in enumerate(ordenes, start=1):
-                if busqueda in orden["cliente"].lower():
+                if busqueda in quitar_tildes(orden["cliente"]):
                     total = orden["costo_repuestos"] + orden["costo_mano_obra"]
                     print(f"{i}. {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuesto: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
                     print(f"Total: ${total:.2f}")
                     encontrado = True
-                if not encontrado:
-                    print("No se encontraron ordenes con ese nombre")
+            if not encontrado:
+                print("No se encontraron ordenes con ese nombre")
     elif opcion == "6":
         if len(ordenes) == 0:
             print("No hay ordenes de trabajo registradas")
@@ -222,7 +230,7 @@ while True:
                         if confirmacion == "s":
                             ordenes.pop(num - 1)
                             guardar_ordenes(ordenes)
-                            print("Su orden ah sido eliminada exitosamente")
+                            print("Su orden ha sido eliminada exitosamente")
                         else:
                             print("Eliminacion cancelada")
                 else:
