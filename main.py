@@ -1,6 +1,6 @@
 import json
 
-ARCHIVO = "/tmp/ordenes_taller.json"
+ARCHIVO = "ordenes_taller.json"
 
 def cargar_ordenes():
     try:
@@ -65,8 +65,9 @@ while True:
     print("4. Editar costos de orden abierta")
     print("5. Buscar orden por cliente")
     print("6. Reportes del taller")
-    print("7. Salir")
-    opcion = input("Elige una opcion (1-7):\n").strip()
+    print("7. Eliminar orden")
+    print("8. Salir")
+    opcion = input("Elige una opcion (1-8):\n").strip()
 
     if opcion == "1":
         cliente = pedir_texto("Ingrese el nombre del cliente:\n")
@@ -175,7 +176,7 @@ while True:
                     print("No se encontraron ordenes con ese nombre")
     elif opcion == "6":
         if len(ordenes) == 0:
-            print("No hay ordenes registradas")
+            print("No hay ordenes de trabajo registradas")
         else:
             pendientes = 0
             en_proceso = 0
@@ -205,9 +206,34 @@ while True:
             print(f"Dinero total general: ${total_general:.2f}")
                 
     elif opcion == "7":      
+        if len(ordenes) == 0:
+            print("No hay ordenes de trabajo registradas")
+        else:
+            for i, orden in enumerate(ordenes, start=1):
+                print(f"{i}. Cliente: {orden['cliente']} | Equipo: {orden['tipo']} | Estado: {orden['estado']}")
+            try:
+                num = int(input("Elija el numero a eliminar:\n"))
+                if 1 <= num <= len(ordenes):
+                    orden = ordenes[num - 1]
+                    if orden["estado"] == "entregado":
+                        print("No se puede eliminar una orden ya entregada")
+                    else:
+                        confirmacion = input("Seguro que deseas eliminar esta orden? (s/n):\n").strip().lower()
+                        if confirmacion == "s":
+                            ordenes.pop(num - 1)
+                            guardar_ordenes(ordenes)
+                            print("Su orden ah sido eliminada exitosamente")
+                        else:
+                            print("Eliminacion cancelada")
+                else:
+                    print("Numero fuera de rango")
+            except ValueError:
+                print("Error: Debes ingresar un número válido")
+    elif opcion == "8":
+        print("Saliendo del sistema. ¡Hasta luego!")
         break
     else:
-        print("Opción inválida. Elige entre 1 y 7.")
+        print("Opción inválida. Elige entre 1 y 8.")
     
                               
 
