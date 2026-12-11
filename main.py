@@ -2,7 +2,7 @@ import json
 import unicodedata
 import math
 
-ARCHIVO = "/tmp/ordenes_taller.json"
+ARCHIVO = "ordenes_taller.json"
 
 def cargar_ordenes():
     try:
