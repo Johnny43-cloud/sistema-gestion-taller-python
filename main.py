@@ -1,14 +1,18 @@
 import json
 import unicodedata
+import math
 
-ARCHIVO = "ordenes_taller.json"
+ARCHIVO = "/tmp/ordenes_taller.json"
 
 def cargar_ordenes():
     try:
         with open(ARCHIVO,"r",encoding="utf-8") as f:
             datos = json.load(f)
             return datos if isinstance(datos,list) else []
-    except (FileNotFoundError, json.JSONDecodeError):
+    except FileNotFoundError:
+        return []
+    except json.JSONDecodeError:
+        print("Aviso: El archivo de órdenes esta dañado. Se iniciara una lista nueva")
         return []
 
 def guardar_ordenes(ordenes):
@@ -27,7 +31,7 @@ def pedir_float_positivo(mensaje):
     while True:
         try:
             valor = float(input(mensaje))
-            if valor > 0:
+            if math.isfinite(valor) and valor > 0:
                 return valor 
             else:
                 print("El monto debe ser mayor a 0")
@@ -38,7 +42,7 @@ def pedir_float_no_negativo(mensaje):
     while True:
         try:
             valor = float(input(mensaje))
-            if valor >=0:
+            if math.isfinite(valor) and valor >= 0:
                 return valor 
             else:
                 print("El monto no puede ser negativo (0 o más)")
@@ -88,7 +92,7 @@ while True:
         item = {"cliente":cliente, "tipo":tipo, "equipo":equipo, "diagnostico": diagnostico, "costo_repuestos": costo_repuestos, "costo_mano_obra":costo_mano_obra, "estado":"pendiente"}
         ordenes.append(item)
         guardar_ordenes(ordenes)
-        print("Las ordenes se han guardado exitosamente en el sistema")
+        print("La orden se ha guardado exitosamente en el sistema")
 
     elif opcion == "2":
         if len(ordenes) == 0:
@@ -107,23 +111,25 @@ while True:
             try:
                 num = int(input("Ingrese el número de la orden a elegir:\n"))
                 if 1 <= num <= len(ordenes):
-                    print("Opcion 1:pendiente | opcion 2:en proceso | opcion 3:entregado")
-                    nuevo = input("Elige una opcion (1-3):\n").strip()
-                    if nuevo == "1":
-                        ordenes[num - 1]["estado"] = "pendiente"
-                        guardar_ordenes(ordenes)
-                        print("Se ha guardado el cambio")
-                    elif nuevo == "2":
-                        ordenes[num - 1]["estado"] = "en proceso"
-                        guardar_ordenes(ordenes)
-                        print("Se ha guardado el cambio")
-                    elif nuevo == "3":
-                        ordenes[num - 1]["estado"] = "entregado"
-                        guardar_ordenes(ordenes)
-                        print("Se ha guardado el cambio")
+                    if ordenes[num - 1]["estado"] == "entregado":
+                        print("Esta orden ya fue entregada y no puede cambiar de estado")
                     else:
-                        print("Opcion de estado inválida")
-
+                        print("Opcion 1:pendiente | opcion 2:en proceso | opcion 3:entregado")
+                        nuevo = input("Elige una opcion (1-3):\n").strip()
+                        if nuevo == "1":
+                            ordenes[num - 1]["estado"] = "pendiente"
+                            guardar_ordenes(ordenes)
+                            print("Se ha guardado el cambio")
+                        elif nuevo == "2":
+                            ordenes[num - 1]["estado"] = "en proceso"
+                            guardar_ordenes(ordenes)
+                            print("Se ha guardado el cambio")
+                        elif nuevo == "3":
+                            ordenes[num - 1]["estado"] = "entregado"
+                            guardar_ordenes(ordenes)
+                            print("Se ha guardado el cambio")
+                        else:
+                            print("Opcion de estado inválida")
                 else:
                     print("Numero de orden fuera de rango")
             except ValueError:
