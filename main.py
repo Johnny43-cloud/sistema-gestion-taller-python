@@ -27,6 +27,31 @@ def pedir_texto(mensaje):
         else:
             return texto
 
+def pedir_texto_letras(mensaje):
+    while True:
+        texto = input(mensaje).strip()
+        if texto == "" or len(texto) < 3:
+            print("Error: Debe escribir una descripción válida (mínimo 3 caracteres)")
+        elif texto.isdigit():
+            print("Error: No se permiten solo números, escriba la falla o equipo")
+        else:
+            return texto    
+
+def pedir_nombre_cliente(mensaje):
+    while True:
+        texto = input(mensaje).strip()
+        solo_letras = True
+        for caracter in texto:
+            if not (caracter.isalpha() or caracter == " "):
+                solo_letras = False
+                break
+        if texto == "" or len(texto) < 3:
+            print("Error: El nombre debe tener al menos 3 letras")
+        elif not solo_letras:
+            print("Error: El nombre solo puede contener letras y espacios")
+        else:
+            return texto.title()
+
 def pedir_float_positivo(mensaje):
     while True:
         try:
@@ -83,10 +108,21 @@ while True:
     opcion = input("Elige una opcion (1-8):\n").strip()
 
     if opcion == "1":
-        cliente = pedir_texto("Ingrese el nombre del cliente:\n")
+        cliente = pedir_nombre_cliente("Ingrese el nombre del cliente:\n")
         tipo = pedir_tipo_servicio()
         equipo = pedir_texto("Ingrese el equipo o vehículo (ej: Laptop ASUS / Chevrolet salir):\n")
-        diagnostico = pedir_texto("Ingrese el diagnostico o falla reportada:\n")
+        cancelar_registro = False
+        for orden in ordenes:
+            if orden["estado"] != "entregado" and quitar_tildes(orden["cliente"]) == quitar_tildes(cliente) and quitar_tildes(orden["equipo"]) == quitar_tildes(equipo):
+                print("Ya existe una orden con ese cliente y equipo")
+                confirmar = input("¿Deseas registrarla de todas formas? (s/n):\n").strip().lower()
+                if confirmar != "s":
+                    cancelar_registro = True
+                break
+        if cancelar_registro:          
+            print("Registro cancelado")
+            continue            
+        diagnostico = pedir_texto_letras("Ingrese el diagnostico o falla reportada:\n")
         costo_repuestos = pedir_float_no_negativo("Ingrese el costo de repuestos ($):\n")
         costo_mano_obra = pedir_float_positivo("Ingrese el costo de mano de obra ($):\n")
         item = {"cliente":cliente, "tipo":tipo, "equipo":equipo, "diagnostico": diagnostico, "costo_repuestos": costo_repuestos, "costo_mano_obra":costo_mano_obra, "estado":"pendiente"}
