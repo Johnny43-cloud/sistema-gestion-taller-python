@@ -33,8 +33,16 @@ def guardar_ordenes(ordenes):
     try:
         with open(ARCHIVO,"w",encoding="utf-8") as f:
             json.dump(ordenes, f, indent=4, ensure_ascii=False)
+        return True
     except OSError:
         print("Error: No se pudieron guardar las ordenes en el archivo")
+        return False
+
+def guardar_y_avisar(ordenes, mensaje_ok):
+    if guardar_ordenes(ordenes):
+        print(mensaje_ok)
+    else:
+        print("Aviso: el cambio quedó solo en memoria y se perderá al cerrar el programa")
 
 def pedir_texto(mensaje):
     while True:
@@ -52,7 +60,7 @@ def pedir_texto_letras(mensaje):
         elif texto.isdigit():
             print("Error: No se permiten solo números, escriba la falla o equipo")
         else:
-            return texto    
+            return texto
 
 def pedir_nombre_cliente(mensaje):
     while True:
@@ -74,7 +82,7 @@ def pedir_float_positivo(mensaje):
         try:
             valor = float(input(mensaje))
             if math.isfinite(valor) and valor > 0:
-                return valor 
+                return valor
             else:
                 print("El monto debe ser mayor a 0")
         except ValueError:
@@ -85,7 +93,7 @@ def pedir_float_no_negativo(mensaje):
         try:
             valor = float(input(mensaje))
             if math.isfinite(valor) and valor >= 0:
-                return valor 
+                return valor
             else:
                 print("El monto no puede ser negativo (0 o más)")
         except ValueError:
@@ -102,7 +110,7 @@ def pedir_tipo_servicio():
             return "Vehículo"
         else:
             print("⚠️ Opción inválida. Elige 1 para PC y 2 para Vehículo ")
-            
+
 def quitar_tildes(texto):
     texto_nfd = unicodedata.normalize("NFD", texto)
     resultado = ""
@@ -115,7 +123,7 @@ def imprimir_orden(orden, i):
     total = orden["costo_repuestos"] + orden["costo_mano_obra"]
     print(f"{i}. [ID #{orden.get('id', i)}] | {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuestos: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
     print(f"Total: ${total:.2f}")
-  
+
 def mostrar_ordenes(ordenes):
     for i, orden in enumerate(ordenes, start=1):
         imprimir_orden(orden, i)
@@ -137,23 +145,22 @@ def registrar_orden(ordenes):
             if confirmar != "s":
                 cancelar_registro = True
             break
-    if cancelar_registro:          
+    if cancelar_registro:
         print("Registro cancelado")
-        return             
+        return
     diagnostico = pedir_texto_letras("Ingrese el diagnostico o falla reportada:\n")
     costo_repuestos = pedir_float_no_negativo("Ingrese el costo de repuestos ($):\n")
     costo_mano_obra = pedir_float_positivo("Ingrese el costo de mano de obra ($):\n")
     nuevo_id = generar_nuevo_id(ordenes)
     item = {"id": nuevo_id, "cliente":cliente, "tipo":tipo, "equipo":equipo, "diagnostico": diagnostico, "costo_repuestos": costo_repuestos, "costo_mano_obra":costo_mano_obra, "estado":"pendiente"}
     ordenes.append(item)
-    guardar_ordenes(ordenes)
-    print("La orden se ha guardado exitosamente en el sistema")
+    guardar_y_avisar(ordenes, "La orden se ha guardado exitosamente en el sistema")
 
 def listar_ordenes(ordenes):
     if len(ordenes) == 0:
         print("No hay ordenes de trabajo registradas")
     else:
-        mostrar_ordenes(ordenes)  
+        mostrar_ordenes(ordenes)
 
 def actualizar_estado_orden(ordenes):
     if len(ordenes) == 0:
@@ -170,16 +177,13 @@ def actualizar_estado_orden(ordenes):
                     nuevo = input("Elige una opcion (1-3):\n").strip()
                     if nuevo == "1":
                         ordenes[num - 1]["estado"] = "pendiente"
-                        guardar_ordenes(ordenes)
-                        print("Se ha guardado el cambio")
+                        guardar_y_avisar(ordenes, "Se ha guardado el cambio")
                     elif nuevo == "2":
                         ordenes[num - 1]["estado"] = "en proceso"
-                        guardar_ordenes(ordenes)
-                        print("Se ha guardado el cambio")
+                        guardar_y_avisar(ordenes, "Se ha guardado el cambio")
                     elif nuevo == "3":
                         ordenes[num - 1]["estado"] = "entregado"
-                        guardar_ordenes(ordenes)
-                        print("Se ha guardado el cambio")
+                        guardar_y_avisar(ordenes, "Se ha guardado el cambio")
                     else:
                         print("Opcion de estado inválida")
             else:
@@ -196,7 +200,7 @@ def editar_costos_orden(ordenes):
             num = int(input("Ingrese el número de la orden a elegir:\n"))
             if 1 <= num <= len(ordenes):
                 orden = ordenes[num - 1]
-                if orden["estado"] == "entregado": 
+                if orden["estado"] == "entregado":
                     print("Esta orden ya fue entregada y cerrada: no se pueden editar sus costos")
                 else:
                     print("1. Editar costo de repuesto")
@@ -206,20 +210,17 @@ def editar_costos_orden(ordenes):
                     if sub_opcion == "1":
                         nuevo_repuesto = pedir_float_no_negativo("Nuevo costo de repuesto ($0 si no aplica):\n")
                         orden["costo_repuestos"] = nuevo_repuesto
-                        guardar_ordenes(ordenes)
-                        print("Costo de repuestos actualizado correctamente")
+                        guardar_y_avisar(ordenes, "Costo de repuestos actualizado correctamente")
                     elif sub_opcion == "2":
                         costo_mano_obra = pedir_float_positivo("Nuevo costo de mano de obra:\n")
                         orden["costo_mano_obra"] = costo_mano_obra
-                        guardar_ordenes(ordenes)
-                        print("Costo de mano de obra actualizado correctamente")
+                        guardar_y_avisar(ordenes, "Costo de mano de obra actualizado correctamente")
                     elif sub_opcion == "3":
                         nuevo_repuesto = pedir_float_no_negativo("Nuevo costo de repuesto ($0 si no aplica):\n")
                         costo_mano_obra = pedir_float_positivo("Nuevo costo de mano de obra:\n")
                         orden["costo_repuestos"] = nuevo_repuesto
                         orden["costo_mano_obra"] = costo_mano_obra
-                        guardar_ordenes(ordenes)
-                        print("Costos actualizados correctamente")            
+                        guardar_y_avisar(ordenes, "Costos actualizados correctamente")
                     else:
                         print("Opcion inválida. No se registraron cambios")
             else:
@@ -294,18 +295,17 @@ def eliminar_orden(ordenes):
                     confirmacion = input("Seguro que deseas eliminar esta orden? (s/n):\n").strip().lower()
                     if confirmacion == "s":
                         ordenes.pop(num - 1)
-                        guardar_ordenes(ordenes)
-                        print("Su orden ha sido eliminada exitosamente")
+                        guardar_y_avisar(ordenes, "Su orden ha sido eliminada exitosamente")
                     else:
                         print("Eliminacion cancelada")
             else:
                 print("Numero fuera de rango")
         except ValueError:
             print("Error: Debes ingresar un número válido")
-                  
-def main():          
+
+def main():
     ordenes = cargar_ordenes()
-	
+
     while True:
         print("\n1. Registrar nueva orden")
         print("2. Listar órdenes")
@@ -316,47 +316,37 @@ def main():
         print("7. Eliminar orden")
         print("8. Salir")
         opcion = input("Elige una opcion (1-8):\n").strip()
-	
+
         if opcion == "1":
             registrar_orden(ordenes)
-	
+
         elif opcion == "2":
-	        listar_ordenes(ordenes)
+            listar_ordenes(ordenes)
+
         elif opcion == "3":
-	        actualizar_estado_orden(ordenes)
-	
+            actualizar_estado_orden(ordenes)
+
         elif opcion == "4":
-	        editar_costos_orden(ordenes)
-          
+            editar_costos_orden(ordenes)
+
         elif opcion == "5":
-	        buscar_orden_cliente(ordenes)
-          
+            buscar_orden_cliente(ordenes)
+
         elif opcion == "6":
-	        mostrar_reportes(ordenes)
-	                
-        elif opcion == "7":      
+            mostrar_reportes(ordenes)
+
+        elif opcion == "7":
             eliminar_orden(ordenes)
-          
+
         elif opcion == "8":
             print("Saliendo del sistema. ¡Hasta luego!")
             break
         else:
             print("Opción inválida. Elige entre 1 y 8.")
-	        
+
 if __name__ == "__main__":
     try:
         main()
     except (KeyboardInterrupt, EOFError):
-        print("\n Programa interrumpido por el usuario. ¡Hasta luego!")	    
-	                              
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	    
+        print("\n Programa interrumpido por el usuario. ¡Hasta luego!")
+			
