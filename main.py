@@ -1,7 +1,7 @@
 import json
 import unicodedata
 import math
-import os 
+import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -16,6 +16,7 @@ def cargar_ordenes():
                 ordenes_validas = []
                 for item in datos:
                     if isinstance(item, dict) and all (clave in item for clave in claves_obligatorias):
+                        item["estado"] = str(item["estado"]).strip().lower()
                         ordenes_validas.append(item)
                     else:
                         print("Aviso: Se omitió un registro incompleto en el archivo")
@@ -300,7 +301,7 @@ def eliminar_orden(ordenes):
             else:
                 print("Numero fuera de rango")
         except ValueError:
-	        print("Error: Debes ingresar un número válido")
+            print("Error: Debes ingresar un número válido")
                   
 def main():          
     ordenes = cargar_ordenes()
@@ -317,7 +318,7 @@ def main():
         opcion = input("Elige una opcion (1-8):\n").strip()
 	
         if opcion == "1":
-	        registrar_orden(ordenes)
+            registrar_orden(ordenes)
 	
         elif opcion == "2":
 	        listar_ordenes(ordenes)
@@ -334,7 +335,7 @@ def main():
 	        mostrar_reportes(ordenes)
 	                
         elif opcion == "7":      
-	        eliminar_orden(ordenes)
+            eliminar_orden(ordenes)
           
         elif opcion == "8":
             print("Saliendo del sistema. ¡Hasta luego!")
