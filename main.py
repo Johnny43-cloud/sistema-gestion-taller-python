@@ -1,7 +1,7 @@
 import json
 import unicodedata
 import math
-import os
+import os 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -109,12 +109,15 @@ def quitar_tildes(texto):
         if unicodedata.category(caracter) != "Mn":
             resultado += caracter
     return resultado.lower()
+
+def imprimir_orden(orden, i):
+    total = orden["costo_repuestos"] + orden["costo_mano_obra"]
+    print(f"{i}. [ID #{orden.get('id', i)}] | {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuestos: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
+    print(f"Total: ${total:.2f}")
   
 def mostrar_ordenes(ordenes):
     for i, orden in enumerate(ordenes, start=1):
-        total = orden["costo_repuestos"] + orden["costo_mano_obra"]
-        print(f"{i}. [ID #{orden.get('id', i)}] | {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuestos: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
-        print(f"Total: ${total:.2f}")
+        imprimir_orden(orden, i)
 
 def generar_nuevo_id(ordenes):
     if len(ordenes) == 0:
@@ -231,9 +234,7 @@ def buscar_orden_cliente(ordenes):
         encontrado = False
         for i, orden in enumerate(ordenes, start=1):
             if busqueda in quitar_tildes(orden["cliente"]):
-                total = orden["costo_repuestos"] + orden["costo_mano_obra"]
-                print(f"{i}. [ID #{orden.get('id', i)}] | {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuestos: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
-                print(f"Total: ${total:.2f}")
+                imprimir_orden(orden, i)
                 encontrado = True
         if not encontrado:
             print("No se encontraron ordenes con ese nombre")
@@ -269,11 +270,11 @@ def mostrar_reportes(ordenes):
         print(f"Ordenes pendientes: {pendientes}")
         print(f"Ordenes en proceso: {en_proceso}")
         print(f"Ordenes entregado: {entregado}")
-		print(f"Ordenes desconocido: {desconocido}")
+        print(f"Ordenes desconocido: {desconocido}")
         print("========================>")
         print(f"Dinero cobrado: ${cobrado:.2f}")
         print(f"Dinero cobro pendiente: ${cobro_pendiente:.2f}")
-		print(f"Dinero monto desconocido: ${monto_desconocido:.2f}")
+        print(f"Dinero monto desconocido: ${monto_desconocido:.2f}")
         print(f"Dinero total general: ${total_general:.2f}")
 
 def eliminar_orden(ordenes):
