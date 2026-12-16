@@ -119,7 +119,7 @@ def mostrar_ordenes(ordenes):
 def generar_nuevo_id(ordenes):
     if len(ordenes) == 0:
         return 1
-    return max(orden.get("id", 0)for orden in ordenes) + 1
+    return max(orden.get("id", 0) for orden in ordenes) + 1
 
 def registrar_orden(ordenes):
     cliente = pedir_nombre_cliente("Ingrese el nombre del cliente:\n")
@@ -232,7 +232,7 @@ def buscar_orden_cliente(ordenes):
         for i, orden in enumerate(ordenes, start=1):
             if busqueda in quitar_tildes(orden["cliente"]):
                 total = orden["costo_repuestos"] + orden["costo_mano_obra"]
-                print(f"{i}. [ID #{orden.get('id', i)}] | {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuesto: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
+                print(f"{i}. [ID #{orden.get('id', i)}] | {orden['estado']} | cliente:{orden['cliente']} |tipo: {orden['tipo']} | equipo: {orden['equipo']} | diagnostico: {orden['diagnostico']} |costo_repuestos: ${orden['costo_repuestos']:.2f} |costo_mano_obra: ${orden['costo_mano_obra']:.2f}")
                 print(f"Total: ${total:.2f}")
                 encontrado = True
         if not encontrado:
@@ -266,13 +266,15 @@ def mostrar_reportes(ordenes):
             else:
                 desconocido += 1
                 monto_desconocido += sub_total
-                print(f"Ordenes pendientes: {pendientes}")
-                print(f"Ordenes en proceso: {en_proceso}")
-                print(f"Ordenes entregado: {entregado}")
-                print("========================>")
-                print(f"Dinero cobrado: ${cobrado:.2f}")
-                print(f"Dinero cobro pendiente: ${cobro_pendiente:.2f}")
-                print(f"Dinero total general: ${total_general:.2f}")
+        print(f"Ordenes pendientes: {pendientes}")
+        print(f"Ordenes en proceso: {en_proceso}")
+        print(f"Ordenes entregado: {entregado}")
+		print(f"Ordenes desconocido: {desconocido}")
+        print("========================>")
+        print(f"Dinero cobrado: ${cobrado:.2f}")
+        print(f"Dinero cobro pendiente: ${cobro_pendiente:.2f}")
+		print(f"Dinero monto desconocido: ${monto_desconocido:.2f}")
+        print(f"Dinero total general: ${total_general:.2f}")
 
 def eliminar_orden(ordenes):
     if len(ordenes) == 0:
@@ -300,50 +302,50 @@ def eliminar_orden(ordenes):
 	        print("Error: Debes ingresar un número válido")
                   
 def main():          
-	ordenes = cargar_ordenes()
+    ordenes = cargar_ordenes()
 	
-	while True:
-	    print("\n1. Registrar nueva orden")
-	    print("2. Listar órdenes")
-	    print("3. Actualizar estado de orden")
-	    print("4. Editar costos de orden abierta")
-	    print("5. Buscar orden por cliente")
-	    print("6. Reportes del taller")
-	    print("7. Eliminar orden")
-	    print("8. Salir")
-	    opcion = input("Elige una opcion (1-8):\n").strip()
+    while True:
+        print("\n1. Registrar nueva orden")
+        print("2. Listar órdenes")
+        print("3. Actualizar estado de orden")
+        print("4. Editar costos de orden abierta")
+        print("5. Buscar orden por cliente")
+        print("6. Reportes del taller")
+        print("7. Eliminar orden")
+        print("8. Salir")
+        opcion = input("Elige una opcion (1-8):\n").strip()
 	
-	    if opcion == "1":
+        if opcion == "1":
 	        registrar_orden(ordenes)
 	
-	    elif opcion == "2":
+        elif opcion == "2":
 	        listar_ordenes(ordenes)
-	    elif opcion == "3":
+        elif opcion == "3":
 	        actualizar_estado_orden(ordenes)
 	
-	    elif opcion == "4":
+        elif opcion == "4":
 	        editar_costos_orden(ordenes)
           
-	    elif opcion == "5":
+        elif opcion == "5":
 	        buscar_orden_cliente(ordenes)
           
-	    elif opcion == "6":
+        elif opcion == "6":
 	        mostrar_reportes(ordenes)
 	                
-	    elif opcion == "7":      
+        elif opcion == "7":      
 	        eliminar_orden(ordenes)
           
-	    elif opcion == "8":
-	        print("Saliendo del sistema. ¡Hasta luego!")
-	        break
-	    else:
-	        print("Opción inválida. Elige entre 1 y 8.")
+        elif opcion == "8":
+            print("Saliendo del sistema. ¡Hasta luego!")
+            break
+        else:
+            print("Opción inválida. Elige entre 1 y 8.")
 	        
 if __name__ == "__main__":
-	try:
-		main()
-	except (KeyboardInterrupt, EOFError):
-		print("\n Programa interrumpido por el usuario. ¡Hasta luego!")	    
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\n Programa interrumpido por el usuario. ¡Hasta luego!")	    
 	                              
 	
 	
