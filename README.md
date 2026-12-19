@@ -1,8 +1,8 @@
-#Sistema de Gestión de Taller en Python
+# Sistema de Gestión de Taller en Python
 
 Aplicación de consola desarrollada en Python para administrar órdenes de servicio técnico y mecánico, con almacenamiento persistente en JSON y validaciones estrictas orientadas a calidad de software (QA).
 
-##Funcionalidades principales
+## Funcionalidades principales
 
 • *Registrar orden: Crea órdenes de servicio asignando un ID único autoincremental y validando datos del cliente, equipo, diagnóstico, tipo de servicio y costos.
 
@@ -20,7 +20,7 @@ Aplicación de consola desarrollada en Python para administrar órdenes de servi
 
 • * Persistencia automática en JSON: Carga y guarda los cambios de forma segura en disco confirmando cada escritura exitosa.
 
-##Validaciones y enfoque QA
+## Validaciones y enfoque QA
 
 Este proyecto fue auditado y endurecido para resistir entradas inválidas y fallos de entorno:
 
@@ -32,20 +32,20 @@ Este proyecto fue auditado y endurecido para resistir entradas inválidas y fall
 
 • * Control de flujo seguro: Captura limpia de interrupciones por teclado (Ctrl+C / Ctrl+D) sin mostrar trazas de error en consola, y arquitectura modular bajo if __name__ == "__main__":.
 
-##Estructura del proyecto
+## Estructura del proyecto
 
 • * main.py: Código principal modularizado con funciones independientes por cada operación del menú y validaciones auxiliares.
 
 • * ordenes_taller.json: Archivo de almacenamiento local generado automáticamente para conservar las órdenes.
 
-##Cómo ejecutarlo
+## Cómo ejecutarlo
 
 1. Asegúrate de tener Python 3 instalado en tu equipo o dispositivo móvil (compatible con Pydroid 3 y terminal estándar).
 2. Descarga o clona este repositorio.
 3. Ejecuta el archivo principal desde la terminal:
 python main.py
 
-##Autor
+## Autor
 
 Erick — GitHub: Johnny43-cloud
 Enfocado en desarrollo con Python, QA Testing y Soporte Técnico TI.
