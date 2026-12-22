@@ -51,7 +51,7 @@ python main.py
 
 ## Autor
 
-Erick — GitHub: Johnny43-cloud
+Johnny — GitHub: Johnny43-cloud
 Enfocado en desarrollo con Python, QA Testing y Soporte Técnico TI.
 ## Capturas en Ejecución
 
