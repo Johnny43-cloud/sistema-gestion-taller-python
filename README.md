@@ -53,3 +53,10 @@ python main.py
 
 Erick — GitHub: Johnny43-cloud
 Enfocado en desarrollo con Python, QA Testing y Soporte Técnico TI.
+## Capturas en Ejecución
+
+### Registro de Orden
+![Registro de Orden](menu_taller.png)
+
+### Reportes del Taller
+![Reportes del Taller](reporte_taller.png)
