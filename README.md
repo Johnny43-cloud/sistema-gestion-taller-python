@@ -1,4 +1,8 @@
 # Sistema de Gestión de Taller en Python
+![Python](https://shields.io)
+![Status](https://shields.io)
+![QA](https://shields.io)
+
 
 Aplicación de consola desarrollada en Python para administrar órdenes de servicio técnico y mecánico, con almacenamiento persistente en JSON y validaciones estrictas orientadas a calidad de software (QA).
 
